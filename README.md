@@ -20,6 +20,9 @@ produce a partial result.
 See [the API and supported syntax](docs/api.md) for TOML value types, resource
 limits, and error behavior.
 
+See [the release guide](docs/releasing.md) for PyPI Trusted Publishing setup
+and release instructions.
+
 ## Development
 
 ```sh
