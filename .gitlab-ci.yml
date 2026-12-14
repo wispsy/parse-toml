@@ -1,0 +1,12 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH'
+    - when: never
+"CI 🍑":
+  image: python:3.14
+  when: manual
+  allow_failure: false
+  script:
+    - python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+    - python scripts/verify.py
+    - python scripts/check_distribution.py --output-dir dist
