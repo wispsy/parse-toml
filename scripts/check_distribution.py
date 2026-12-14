@@ -34,6 +34,7 @@ def _verify_metadata(metadata: str, artifact: Path) -> None:
 
 def main() -> None:
     argument_parser = argparse.ArgumentParser(description=__doc__)
+    argument_parser.add_argument("--ev", default="ev")
     argument_parser.add_argument("--tag", default="")
     argument_parser.add_argument("--output-dir", required=True, type=Path)
     args = argument_parser.parse_args()
@@ -44,7 +45,7 @@ def main() -> None:
 
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["uv", "build", "--out-dir", str(output_dir)], check=True)
+    subprocess.run([args.ev, "build", "--backend", "declared", "--dist", str(output_dir), "."], check=True)
     wheels = sorted(output_dir.glob("parse_toml-*.whl"))
     sdists = sorted(output_dir.glob("parse_toml-*.tar.gz"))
     if len(wheels) != 1 or len(sdists) != 1:

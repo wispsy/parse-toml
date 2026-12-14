@@ -1,8 +1,34 @@
-# parse-toml
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/parse-toml-avatar.png" width="75" alt="parse-toml mark" />
+    </td>
+    <td valign="middle">
+      <h1>parse-toml</h1>
+      <a href="docs/releasing.md#verification"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/parse-toml/"><img src="https://img.shields.io/pypi/v/parse-toml" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
+
 
 `parse-toml` is a typed, bounded TOML 1.0 parser for Python 3.14 and newer.
 It uses Python's standard-library `tomllib`, has no runtime dependencies, and
 preserves the original source alongside the parsed value.
+
+## Quickstart
+
+```sh
+python -m pip install parse-toml
+```
+
+In a compatible [evok](https://github.com/wispsy/evok) project:
+
+```sh
+ev add parse-toml
+ev install
+```
 
 ```python
 from parse_toml import parse
@@ -25,10 +51,4 @@ and release instructions.
 
 ## Development
 
-```sh
-uv sync --locked
-uv run --frozen python -m pytest
-uv run --frozen python scripts/check_distribution.py --output-dir dist
-```
-
-The test and distribution checks also run in GitHub Actions on Python 3.14.
+See [verification](docs/releasing.md#verification) for the manual checks.
