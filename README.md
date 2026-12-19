@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/parse-toml-avatar.png" width="75" alt="parse-toml mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/parse-toml/main/docs/assets/parse-toml-avatar.png" width="75" alt="parse-toml mark" />
     </td>
     <td valign="middle">
       <h1>parse-toml</h1>
-      <a href="docs/releasing.md#verification"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/parse-toml/"><img src="https://img.shields.io/pypi/v/parse-toml" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/parse-toml/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/parse-toml/"><img src="https://img.shields.io/pypi/v/parse-toml" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -23,7 +23,7 @@ preserves the original source alongside the parsed value.
 python -m pip install parse-toml
 ```
 
-In a compatible [evok](https://github.com/wispsy/evok) project:
+In a compatible [Evok](https://github.com/wispsy/evok) project:
 
 ```sh
 ev add parse-toml
@@ -43,12 +43,12 @@ input raises `ParseError` with a message, line, column, and error code. Resource
 limits can be adjusted with `ParseOptions`; inputs that exceed a limit do not
 produce a partial result.
 
-See [the API and supported syntax](docs/api.md) for TOML value types, resource
+See [the API and supported syntax](https://github.com/wispsy/parse-toml/blob/main/docs/api.md) for TOML value types, resource
 limits, and error behavior.
 
-See [the release guide](docs/releasing.md) for PyPI Trusted Publishing setup
+See [the release guide](https://github.com/wispsy/parse-toml/blob/main/docs/releasing.md) for PyPI Trusted Publishing setup
 and release instructions.
 
 ## Development
 
-See [verification](docs/releasing.md#verification) for the manual checks.
+See [verification](https://github.com/wispsy/parse-toml/blob/main/docs/releasing.md#verification) for the manual checks.
