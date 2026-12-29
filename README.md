@@ -7,7 +7,7 @@
       <h1>parse-toml</h1>
       <a href="https://github.com/wispsy/parse-toml/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
       <a href="https://pypi.org/project/parse-toml/"><img src="https://img.shields.io/pypi/v/parse-toml" alt="pypi | version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="python | 3.12+" /></a>
     </td>
   </tr>
 </table>
