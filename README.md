@@ -13,7 +13,7 @@
 </table>
 
 
-`parse-toml` is a typed, bounded TOML 1.0 parser for Python 3.14 and newer.
+`parse-toml` is a typed, bounded TOML 1.0 parser for Python 3.12 and newer.
 It uses Python's standard-library `tomllib`, has no runtime dependencies, and
 preserves the original source alongside the parsed value.
 

@@ -16,8 +16,10 @@ to `str`, `bool`, `int`, `float`, `datetime.date`, `datetime.time`,
 
 Malformed input raises `ParseError`, which exposes `message`, `line`,
 `column`, `code`, and `position`. Syntax errors retain the location reported
-by `tomllib`; resource-limit errors use the location where the limit was
-reached when available. No partial document is returned.
+by `tomllib` with a code-point offset into the original source, including
+CRLF line endings. Line and column are one-based. Diagnostic wording follows
+the Python version's parser. Resource-limit errors use the location where the
+limit was reached when available. No partial document is returned.
 
 `ParseOptions` is immutable and configures limits for each call:
 
@@ -28,5 +30,5 @@ reached when available. No partial document is returned.
 | Container nesting depth | 64 |
 
 TOML parsing is local and data-only. This package does not read files, access
-the network, construct application objects, or invoke callbacks. Python 3.14
+the network, construct application objects, or invoke callbacks. Python 3.12
 or newer is required.

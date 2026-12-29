@@ -81,6 +81,18 @@ class ParserTests(unittest.TestCase):
         assert error.exception.position == len("good = 1\nbad = [\n")
 
 
+    def test_syntax_error_positions_use_original_source(self) -> None:
+        for source, expected in (
+            ('# café\r\nx = ?', (2, 5, 12, "Invalid value")),
+            ('# café\r\n[broken', (2, 8, 15, "Expected ']' at the end of a table declaration")),
+            ('"café" = ?', (1, 10, 9, "Invalid value")),
+        ):
+            with self.subTest(source=source), self.assertRaises(ParseError) as caught:
+                parse(source)
+            error = caught.exception
+            self.assertEqual((error.line, error.column, error.position, error.message), expected)
+
+
     def test_resource_limits_are_enforced(self) -> None:
         with self.assertRaisesRegex(ParseError, "character limit") as source_error:
             parse("long = true", options=ParseOptions(max_characters=4))

@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 from dataclasses import dataclass
 from typing import NoReturn
 
 from .nodes import Document, SourceSpan, TomlValue
+
+
+_LOCATION = re.compile(r" \(at line (\d+), column (\d+)\)$")
+_EOF_LOCATION = " (at end of document)"
 
 
 class ParseError(ValueError):
@@ -60,17 +65,7 @@ def parse(source: str, *, options: ParseOptions = ParseOptions()) -> Document:
     try:
         value = tomllib.loads(source)
     except tomllib.TOMLDecodeError as error:
-        position = getattr(error, "pos", None)
-        line = getattr(error, "lineno", None)
-        column = getattr(error, "colno", None)
-        if position is None:
-            position = 0
-        if line is None or column is None:
-            line, column = _line_column(source, position)
-        message = str(error)
-        if message.endswith(")") and " (at " in message:
-            message = message.rsplit(" (at ", 1)[0]
-        raise ParseError(message, line, column, position=position) from error
+        raise _syntax_error(source, error) from error
     except RecursionError:
         _raise_limit(source, 0, "document exceeds the parser nesting limit")
 
@@ -86,6 +81,28 @@ def parse(source: str, *, options: ParseOptions = ParseOptions()) -> Document:
 def loads(source: str, *, options: ParseOptions = ParseOptions()) -> dict[str, TomlValue]:
     """Parse *source* and return its Python value."""
     return parse(source, options=options).value
+
+
+def _syntax_error(source: str, error: tomllib.TOMLDecodeError) -> ParseError:
+    # tomllib parses CRLF as LF. Translate its line and column back into
+    # a code-point offset in the original source.
+    message = str(error)
+    if getattr(error, "pos", None) is not None:
+        line, column = error.lineno, error.colno
+        message = error.msg
+    elif match := _LOCATION.search(message):
+        line, column = int(match[1]), int(match[2])
+        message = message[:match.start()]
+    elif message.endswith(_EOF_LOCATION):
+        line = source.count("\n") + 1
+        column = len(source.rsplit("\n", 1)[-1]) + 1
+        message = message.removesuffix(_EOF_LOCATION)
+    else:
+        line, column = 1, 1
+    line_start = 0
+    for _ in range(line - 1):
+        line_start = source.index("\n", line_start) + 1
+    return ParseError(message, line, column, position=line_start + column - 1)
 
 
 def _check_value_limits(
